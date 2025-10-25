@@ -1,0 +1,8 @@
+{
+  "editor.formatOnSave": true, // Enable format on save
+  "editor.defaultFormatter": "esbenp.prettier-vscode", // Set Prettier as the default formatter
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "always", // Organize imports on save
+    "source.fixAll.eslint": "always" // Fix all ESLint issues on save
+  }
+}
