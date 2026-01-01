@@ -27,8 +27,12 @@ export const updateSession = async (request: NextRequest) => {
     },
   );
 
-  // refreshing the auth token
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (request as any).supabase = { user };
 
   return supabaseResponse;
 };

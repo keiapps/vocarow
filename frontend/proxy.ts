@@ -1,10 +1,24 @@
-import { type NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 
 import { updateSession } from '@/lib/supabase/proxy';
 
 export const proxy = async (request: NextRequest) => {
-  // update user's auth session
-  return await updateSession(request);
+  const response = await updateSession(request);
+  const pathname = request.nextUrl.pathname;
+
+  // public paths
+  const isPublic = pathname === '/' || pathname.startsWith('/auth');
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const user = (request as any).supabase?.user;
+
+  if (!user && !isPublic) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/auth';
+    return NextResponse.redirect(url);
+  }
+
+  return response;
 };
 
 export const config = {

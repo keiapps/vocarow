@@ -13,7 +13,6 @@ create table vocabulary_words (
     references vocabulary_books(id) on delete cascade,
   word varchar(100) not null,
   meaning varchar(500) not null,
-  example_sentence varchar(1000),
   memo varchar(1000),
   is_memorized boolean not null default false,
   memorized_at timestamptz,

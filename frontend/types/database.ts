@@ -44,7 +44,6 @@ export type Database = {
       vocabulary_words: {
         Row: {
           created_at: string
-          example_sentence: string | null
           id: string
           is_memorized: boolean
           meaning: string
@@ -56,7 +55,6 @@ export type Database = {
         }
         Insert: {
           created_at?: string
-          example_sentence?: string | null
           id?: string
           is_memorized?: boolean
           meaning: string
@@ -68,7 +66,6 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          example_sentence?: string | null
           id?: string
           is_memorized?: boolean
           meaning?: string

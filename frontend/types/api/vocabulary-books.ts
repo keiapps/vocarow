@@ -8,5 +8,4 @@ export type VocabularyBookUpdateRow = Database['public']['Tables']['vocabulary_b
 
 // camelized Types
 export type VocabularyBook = Camelize<VocabularyBookRow>;
-export type VocabularyBookInsert = Camelize<VocabularyBookInsertRow>;
-export type VocabularyBookUpdate = Camelize<VocabularyBookUpdateRow>;
+export type VocabularyBookUpsert = Camelize<VocabularyBookInsertRow>;
