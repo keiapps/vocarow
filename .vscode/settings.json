@@ -1,5 +1,6 @@
 {
   "editor.formatOnSave": true, // Enable format on save
+  "editor.tabSize": 2, // Set tab size to 2 spaces
   "editor.defaultFormatter": "esbenp.prettier-vscode", // Set Prettier as the default formatter
   "editor.codeActionsOnSave": {
     "source.organizeImports": "always", // Organize imports on save

@@ -1,14 +1,26 @@
 import Image from 'next/image';
 
-import { Button } from '@/components/ui/button';
+import { getVocabularyBooks } from '@/actions/vocabulary-books';
 
-export default function Home() {
-  const aaa = 123;
+export default async function Home() {
+  const books = await getVocabularyBooks();
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Button>aaa</Button>
+        <div className="w-full">
+          <h2 className="text-2xl font-bold mb-4">Vocabulary Books</h2>
+          <div className="space-y-2">
+            {books.map((book) => (
+              <div
+                key={book.id}
+                className="p-4 border rounded-lg border-zinc-200 dark:border-zinc-800"
+              >
+                <p className="font-semibold">{book.title}</p>
+              </div>
+            ))}
+          </div>
+        </div>
         <Image
           className="dark:invert"
           src="/next.svg"
