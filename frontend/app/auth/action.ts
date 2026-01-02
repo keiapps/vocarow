@@ -12,7 +12,7 @@ import { AuthFormState } from './type';
 const schema = authSchema;
 type FormState = AuthFormState;
 
-export const signIn = async (_prevState: FormState, formData: FormData) => {
+export const signIn = async (_prevState: FormState, formData: FormData): Promise<FormState> => {
   console.log('signIn called');
   const input = pickFromFormData(formData, schema);
   const { success, data, error } = authSchema.safeParse(input);
@@ -47,7 +47,7 @@ export const signIn = async (_prevState: FormState, formData: FormData) => {
   redirect('/books');
 };
 
-export const signUp = async (_prevState: FormState, formData: FormData) => {
+export const signUp = async (_prevState: FormState, formData: FormData): Promise<FormState> => {
   console.log('signUp called');
   const input = pickFromFormData(formData, schema);
 

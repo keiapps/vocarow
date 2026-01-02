@@ -22,6 +22,7 @@ export const getVocabularyBooks = async (): Promise<VocabularyBook[]> => {
   return toCamel<VocabularyBook[]>(data ?? []);
 };
 
+// TODO: fix for form state
 export const createVocabularyBook = async (formData: FormData): Promise<void> => {
   const input = pickFromFormData(formData, schema);
   const parsed = schema.safeParse(input);
@@ -36,6 +37,7 @@ export const createVocabularyBook = async (formData: FormData): Promise<void> =>
   if (error) throw new Error(error.message);
 };
 
+// TODO: fix for form state
 export const updateVocabularyBook = async (id: number, formData: FormData): Promise<void> => {
   const input = pickFromFormData(formData, schema);
   const parsed = schema.safeParse(input);
