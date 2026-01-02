@@ -1,5 +1,5 @@
-import { Camelize } from '../case';
-import { Database } from '../database';
+import { Camelize } from '@/types/case';
+import { Database } from '@/types/database';
 
 // snake_case Types
 export type VocabularyBookRow = Database['public']['Tables']['vocabulary_books']['Row'];

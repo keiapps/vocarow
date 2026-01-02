@@ -1,11 +1,10 @@
 'use server';
 
 import { toCamel, toSnake } from '@/lib/case';
-import { vocabularyWordSchema } from '@/lib/schema';
+import { pickFromFormData } from '@/lib/form';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { pickFromFormData } from '@/lib/zod';
-
-import type { VocabularyWord } from '@/types/api/vocabulary-words';
+import { vocabularyWordSchema } from '@/lib/zod/vocabulary-words';
+import { VocabularyWord } from '@/types/supabase/vocabulary-words';
 
 const TABLE_NAME = 'vocabulary_words';
 const schema = vocabularyWordSchema;
@@ -29,7 +28,7 @@ export const createVocabularyWord = async (formData: FormData): Promise<void> =>
   const parsed = schema.safeParse(input);
 
   if (!parsed.success) {
-    throw new Error('Invalid input');
+    throw new Error('Parsed Error!');
   }
 
   const supabase = await createSupabaseServerClient();
@@ -43,7 +42,7 @@ export const updateVocabularyWord = async (id: number, formData: FormData): Prom
   const parsed = schema.safeParse(input);
 
   if (!parsed.success) {
-    throw new Error('Invalid input');
+    throw new Error('Parsed Error!');
   }
 
   const supabase = await createSupabaseServerClient();

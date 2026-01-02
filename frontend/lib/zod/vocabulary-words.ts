@@ -1,15 +1,5 @@
 import z from 'zod';
 
-export const authSchema = z.object({
-  email: z.email(),
-  password: z.string().min(6),
-});
-
-export const vocabularyBookSchema = z.object({
-  title: z.string().min(1).max(100),
-  description: z.string().max(500).nullable().optional(),
-});
-
 export const vocabularyWordSchema = z.object({
   vocabularyBookId: z.string(),
   word: z.string().min(1).max(100),
@@ -18,3 +8,10 @@ export const vocabularyWordSchema = z.object({
   isMemorized: z.boolean().optional(),
   memorizedAt: z.string().nullable().optional(),
 });
+
+export const VOCABULARY_WORD_FIELD = vocabularyWordSchema.keyof().enum;
+
+export type VocabularyWordSchemaField = z.infer<typeof vocabularyWordSchema>;
+
+export type VocabularyWordSchemaFieldErrors =
+  z.ZodFlattenedError<VocabularyWordSchemaField>['fieldErrors'];

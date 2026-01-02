@@ -1,52 +1,82 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import z from 'zod';
 
-import { authSchema } from '@/lib/schema';
+import { pickFromFormData } from '@/lib/form';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { pickFromFormData } from '@/lib/zod';
+import { authSchema } from '@/lib/zod/auth';
+
+import { AuthFormState } from './type';
 
 const schema = authSchema;
+type FormState = AuthFormState;
 
-export const signIn = async (formData: FormData) => {
+export const signIn = async (_prevState: FormState, formData: FormData) => {
+  console.log('signIn called');
   const input = pickFromFormData(formData, schema);
-  const parsed = schema.safeParse(input);
+  const { success, data, error } = authSchema.safeParse(input);
 
-  if (!parsed.success) {
-    return { error: 'Invalid input' };
+  // Validation Error
+  if (!success) {
+    console.log('validation error');
+    return {
+      commonErrorMessage: '',
+      field: input as FormState['field'],
+      fieldErrors: z.flattenError(error).fieldErrors,
+    };
   }
 
-  const { email, password } = parsed.data;
+  const { email, password } = data;
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithPassword({
+  const result = await supabase.auth.signInWithPassword({
     email,
     password,
   });
 
-  if (error) {
-    return { error: error.message };
+  // Auth Error
+  if (result.error) {
+    console.log('auth error');
+    return {
+      fieldErrors: {},
+      field: data,
+      commonErrorMessage: result.error.message,
+    };
   }
 
   redirect('/books');
 };
 
-export const signUp = async (formData: FormData) => {
+export const signUp = async (_prevState: FormState, formData: FormData) => {
+  console.log('signUp called');
   const input = pickFromFormData(formData, schema);
-  const parsed = schema.safeParse(input);
 
-  if (!parsed.success) {
-    return { error: 'Invalid input' };
+  const { success, data, error } = authSchema.safeParse(input);
+  // Validation Error
+  if (!success) {
+    console.log('validation error');
+    return {
+      commonErrorMessage: '',
+      field: input as FormState['field'],
+      fieldErrors: z.flattenError(error).fieldErrors,
+    };
   }
 
-  const { email, password } = parsed.data;
+  const { email, password } = data;
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.auth.signUp({
+  const result = await supabase.auth.signUp({
     email,
     password,
   });
 
-  if (error) {
-    return { error: error.message };
+  // Auth Error
+  if (result.error) {
+    console.log('auth error');
+    return {
+      commonErrorMessage: result.error.message,
+      field: data,
+      fieldErrors: {},
+    };
   }
 
   redirect('/books');
