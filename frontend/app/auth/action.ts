@@ -7,6 +7,7 @@ import { pickFromFormData } from '@/lib/form';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { authSchema } from '@/lib/zod/auth';
 
+import { INITIAL_AUTH_FORM_STATE, IS_SIGN_UP_ENABLED } from './const';
 import { AuthFormState } from './type';
 
 const schema = authSchema;
@@ -49,6 +50,16 @@ export const signIn = async (_prevState: FormState, formData: FormData): Promise
 
 export const signUp = async (_prevState: FormState, formData: FormData): Promise<FormState> => {
   console.log('signUp called');
+
+  // Sign up disabled
+  if (!IS_SIGN_UP_ENABLED) {
+    console.log('sign up disabled');
+    return {
+      ...INITIAL_AUTH_FORM_STATE,
+      commonErrorMessage: 'Sign up is currently disabled',
+    };
+  }
+
   const input = pickFromFormData(formData, schema);
 
   const { success, data, error } = authSchema.safeParse(input);

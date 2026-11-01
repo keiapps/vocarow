@@ -3,7 +3,7 @@ import { Main } from '@/components/main';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 import { AuthCard } from './components/auth-card';
-import { AUTH_TABS } from './const';
+import { AUTH_TABS, IS_SIGN_UP_ENABLED } from './const';
 
 /**
  * Auth page
@@ -15,7 +15,9 @@ export default function AuthPage() {
         <Tabs defaultValue={AUTH_TABS.signIn} className="w-full">
           <TabsList className="w-full grid grid-cols-2">
             <TabsTrigger value={AUTH_TABS.signIn}>Sign In</TabsTrigger>
-            <TabsTrigger value={AUTH_TABS.signUp}>Sign Up</TabsTrigger>
+            <TabsTrigger value={AUTH_TABS.signUp} disabled={!IS_SIGN_UP_ENABLED}>
+              Sign Up
+            </TabsTrigger>
           </TabsList>
           <TabsContent value={AUTH_TABS.signIn}>
             <AuthCard tab={AUTH_TABS.signIn} action={signIn} />
