@@ -16,6 +16,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Vocarow',
   description: 'Build your own vocabulary books and study them with flashcards.',
+  appleWebApp: {
+    capable: true,
+    title: 'Vocarow',
+  },
 };
 
 // Shrink the page with the on-screen keyboard, so that dialogs can scroll to their last field

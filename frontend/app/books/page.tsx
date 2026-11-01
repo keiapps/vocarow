@@ -4,6 +4,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/ca
 
 import { BookCard } from './components/book-card';
 import { CreateBook } from './components/create-book';
+import { InstallApp } from './components/install-app';
 
 /**
  * Books page
@@ -16,7 +17,10 @@ export default async function BooksPage() {
       <div className="mx-auto w-full max-w-5xl">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-2xl font-bold">Your Books</h1>
-          <CreateBook action={createBook} />
+          <div className="flex flex-wrap items-center gap-2">
+            <InstallApp />
+            <CreateBook action={createBook} />
+          </div>
         </div>
         {books.length === 0 ? (
           <Card>
