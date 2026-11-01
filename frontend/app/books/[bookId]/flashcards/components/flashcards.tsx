@@ -240,7 +240,7 @@ type CardFaceProps = {
   children: React.ReactNode;
 };
 
-function CardFace({ label, isHidden, isMemorized, className, children }: CardFaceProps) {
+export function CardFace({ label, isHidden, isMemorized, className, children }: CardFaceProps) {
   return (
     <span
       aria-hidden={isHidden}
