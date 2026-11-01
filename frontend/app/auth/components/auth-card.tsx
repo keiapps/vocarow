@@ -27,7 +27,7 @@ type Props = {
 };
 
 export function AuthCard({ tab, action }: Props) {
-  const [formState, formAction] = useActionState(action, INITIAL_AUTH_FORM_STATE);
+  const [formState, formAction, isPending] = useActionState(action, INITIAL_AUTH_FORM_STATE);
 
   return (
     <Card>
@@ -76,8 +76,14 @@ export function AuthCard({ tab, action }: Props) {
         </CardContent>
         <CardFooter className="flex-col gap-2 mt-4">
           <ErrorMessage message={formState.commonErrorMessage} />
-          <Button type="submit" className="w-full">
-            {tab === AUTH_TABS.signIn ? 'Sign In' : 'Sign Up'}
+          <Button type="submit" className="w-full" disabled={isPending}>
+            {tab === AUTH_TABS.signIn
+              ? isPending
+                ? 'Signing In...'
+                : 'Sign In'
+              : isPending
+                ? 'Signing Up...'
+                : 'Sign Up'}
           </Button>
         </CardFooter>
       </Form>

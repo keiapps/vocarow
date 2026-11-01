@@ -14,7 +14,7 @@ export type Database = {
   }
   public: {
     Tables: {
-      vocabulary_books: {
+      books: {
         Row: {
           created_at: string
           description: string | null
@@ -41,8 +41,9 @@ export type Database = {
         }
         Relationships: []
       }
-      vocabulary_words: {
+      words: {
         Row: {
+          book_id: string
           created_at: string
           id: string
           is_memorized: boolean
@@ -50,10 +51,10 @@ export type Database = {
           memo: string | null
           memorized_at: string | null
           updated_at: string
-          vocabulary_book_id: string
           word: string
         }
         Insert: {
+          book_id: string
           created_at?: string
           id?: string
           is_memorized?: boolean
@@ -61,10 +62,10 @@ export type Database = {
           memo?: string | null
           memorized_at?: string | null
           updated_at?: string
-          vocabulary_book_id: string
           word: string
         }
         Update: {
+          book_id?: string
           created_at?: string
           id?: string
           is_memorized?: boolean
@@ -72,15 +73,14 @@ export type Database = {
           memo?: string | null
           memorized_at?: string | null
           updated_at?: string
-          vocabulary_book_id?: string
           word?: string
         }
         Relationships: [
           {
-            foreignKeyName: "vocabulary_words_vocabulary_book_id_fkey"
-            columns: ["vocabulary_book_id"]
+            foreignKeyName: "words_book_id_fkey"
+            columns: ["book_id"]
             isOneToOne: false
-            referencedRelation: "vocabulary_books"
+            referencedRelation: "books"
             referencedColumns: ["id"]
           },
         ]

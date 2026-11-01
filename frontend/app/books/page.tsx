@@ -1,25 +1,40 @@
-import { getVocabularyBooks } from '@/app/books/action';
+import { createBook, getBooks } from '@/app/books/action';
+import { Main } from '@/components/main';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
+import { BookCard } from './components/book-card';
+import { CreateBook } from './components/create-book';
+
+/**
+ * Books page
+ */
 export default async function BooksPage() {
-  const books = await getVocabularyBooks();
+  const books = await getBooks();
 
   return (
-    <div style={{ maxWidth: 720, margin: '80px auto' }}>
-      <h1>Books</h1>
-      <div className="w-full">
-        <h2 className="text-2xl font-bold mb-4">Vocabulary Books</h2>
-        <div className="space-y-2">
-          {books.map((book) => (
-            <div
-              key={book.id}
-              className="p-4 border rounded-lg border-zinc-200 dark:border-zinc-800"
-            >
-              <p className="font-semibold">{book.title}</p>
-            </div>
-          ))}
+    <Main>
+      <div className="mx-auto w-full max-w-5xl">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-2xl font-bold">Your Books</h1>
+          <CreateBook action={createBook} />
         </div>
+        {books.length === 0 ? (
+          <Card>
+            <CardHeader className="text-center">
+              <CardTitle>No books yet</CardTitle>
+              <CardDescription>Create your first book to get started.</CardDescription>
+            </CardHeader>
+          </Card>
+        ) : (
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {books.map((book) => (
+              <li key={book.id}>
+                <BookCard book={book} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      <p>This is the books page.</p>
-    </div>
+    </Main>
   );
 }
