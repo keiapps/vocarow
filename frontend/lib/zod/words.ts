@@ -6,11 +6,7 @@ export const wordSchema = z.object({
     .trim()
     .min(1, 'Word is required')
     .max(100, 'Word must be 100 characters or less'),
-  meaning: z
-    .string()
-    .trim()
-    .min(1, 'Meaning is required')
-    .max(500, 'Meaning must be 500 characters or less'),
+  meaning: z.string().trim().min(1, 'Meaning is required'),
   memo: z.string().trim().max(1000, 'Memo must be 1000 characters or less').nullable().optional(),
 });
 
