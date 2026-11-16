@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation';
 
-import { updateBook } from '@/app/books/action';
+import { deleteBook, updateBook } from '@/app/books/action';
 import { Main } from '@/components/main';
 
-import { createWord, getBookWithWords, updateWord } from './action';
+import { createWord, deleteWord, getBookWithWords, updateWord } from './action';
 import { BookDetail } from './components/book-detail';
 
 type Props = {
@@ -26,6 +26,8 @@ export default async function BookPage({ params }: Props) {
         createWordAction={createWord.bind(null, book.id)}
         updateBookAction={updateBook.bind(null, book.id)}
         updateWordAction={updateWord}
+        deleteBookAction={deleteBook.bind(null, book.id)}
+        deleteWordAction={deleteWord}
       />
     </Main>
   );

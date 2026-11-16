@@ -1,6 +1,8 @@
+import { DeleteAction } from '@/components/delete-dialog-content';
 import { Card, CardContent } from '@/components/ui/card';
 import { Word } from '@/types/supabase/words';
 
+import { DeleteWord } from './delete-word';
 import { EditWord } from './edit-word';
 import { MemorizedBadge } from './memorized-badge';
 import { WordFormAction } from './word-form-dialog';
@@ -8,9 +10,10 @@ import { WordFormAction } from './word-form-dialog';
 type Props = {
   word: Word;
   updateAction: WordFormAction;
+  deleteAction: DeleteAction;
 };
 
-export function WordCard({ word, updateAction }: Props) {
+export function WordCard({ word, updateAction, deleteAction }: Props) {
   return (
     <Card className="py-4">
       <CardContent className="flex items-start gap-2">
@@ -28,7 +31,10 @@ export function WordCard({ word, updateAction }: Props) {
             )}
           </div>
         </div>
-        <EditWord word={word} action={updateAction} />
+        <div className="flex shrink-0 gap-1">
+          <EditWord word={word} action={updateAction} />
+          <DeleteWord word={word} action={deleteAction} />
+        </div>
       </CardContent>
     </Card>
   );

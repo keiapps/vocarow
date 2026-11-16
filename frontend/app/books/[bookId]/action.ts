@@ -206,3 +206,37 @@ export const updateWord = async (
 
   return { ...INITIAL_WORD_FORM_STATE, isSuccess: true };
 };
+
+export const deleteWord = async (id: string): Promise<{ errorMessage?: string }> => {
+  const supabase = await createSupabaseServerClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) redirect('/auth');
+
+  // Only the owner of the book can delete its words
+  const word = await supabase
+    .from(TABLE_NAME)
+    .select('book_id, books!inner(user_id)')
+    .eq('id', id)
+    .eq('books.user_id', user.id)
+    .maybeSingle();
+
+  if (word.error || !word.data) {
+    return { errorMessage: word.error?.message ?? 'Word not found' };
+  }
+
+  const result = await supabase.from(TABLE_NAME).delete().eq('id', id).select('id').maybeSingle();
+
+  // A delete blocked by RLS returns no row instead of an error
+  if (result.error || !result.data) {
+    return { errorMessage: result.error?.message ?? 'Failed to delete the word' };
+  }
+
+  revalidatePath(`/books/${word.data.book_id}`);
+  revalidatePath('/books');
+
+  return {};
+};

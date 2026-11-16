@@ -3,12 +3,14 @@ import Link from 'next/link';
 
 import { BookFormAction } from '@/app/books/components/book-form-dialog';
 import { AppLink } from '@/components/app-link';
+import { DeleteAction } from '@/components/delete-dialog-content';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BookWithWords } from '@/types/supabase/books';
 
 import { WordFormState } from '../type';
 import { CreateWord } from './create-word';
+import { DeleteBook } from './delete-book';
 import { EditBook } from './edit-book';
 import { WordCard } from './word-card';
 import { WordFormAction } from './word-form-dialog';
@@ -22,9 +24,18 @@ type Props = {
     prevState: WordFormState,
     formData: FormData,
   ) => Promise<WordFormState>;
+  deleteBookAction: DeleteAction;
+  deleteWordAction: (id: string) => ReturnType<DeleteAction>;
 };
 
-export function BookDetail({ book, createWordAction, updateBookAction, updateWordAction }: Props) {
+export function BookDetail({
+  book,
+  createWordAction,
+  updateBookAction,
+  updateWordAction,
+  deleteBookAction,
+  deleteWordAction,
+}: Props) {
   const wordCount = book.words.length;
 
   return (
@@ -48,6 +59,7 @@ export function BookDetail({ book, createWordAction, updateBookAction, updateWor
         </div>
         <div className="flex flex-wrap gap-2">
           <EditBook book={book} action={updateBookAction} />
+          <DeleteBook book={book} wordCount={wordCount} action={deleteBookAction} />
           {wordCount > 0 && (
             <Button asChild variant="outline">
               <Link href={`/books/${book.id}/flashcards`}>
@@ -70,7 +82,11 @@ export function BookDetail({ book, createWordAction, updateBookAction, updateWor
         <ul className="grid gap-2">
           {book.words.map((word) => (
             <li key={word.id}>
-              <WordCard word={word} updateAction={updateWordAction.bind(null, word.id)} />
+              <WordCard
+                word={word}
+                updateAction={updateWordAction.bind(null, word.id)}
+                deleteAction={deleteWordAction.bind(null, word.id)}
+              />
             </li>
           ))}
         </ul>

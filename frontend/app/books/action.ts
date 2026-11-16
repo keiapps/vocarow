@@ -135,3 +135,30 @@ export const updateBook = async (
 
   return { ...INITIAL_BOOK_FORM_STATE, isSuccess: true };
 };
+
+export const deleteBook = async (id: string): Promise<{ errorMessage?: string }> => {
+  const supabase = await createSupabaseServerClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) redirect('/auth');
+
+  // The words of the book are deleted together by the cascade on words.book_id
+  const result = await supabase
+    .from(TABLE_NAME)
+    .delete()
+    .eq('id', id)
+    .eq('user_id', user.id)
+    .select('id')
+    .maybeSingle();
+
+  // A book of another user or a delete blocked by RLS returns no row instead of an error
+  if (result.error || !result.data) {
+    return { errorMessage: result.error?.message ?? 'Failed to delete the book' };
+  }
+
+  revalidatePath('/books');
+  redirect('/books');
+};
