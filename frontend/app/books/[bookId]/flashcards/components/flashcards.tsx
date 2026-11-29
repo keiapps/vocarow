@@ -7,6 +7,8 @@ import { MemorizedBadge } from '@/app/books/[bookId]/components/memorized-badge'
 import { ErrorMessage } from '@/components/error-message';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useFlashcardSettings } from '@/lib/flashcard-settings';
+import { speak, stopSpeaking } from '@/lib/speech';
 import { cn } from '@/lib/utils';
 import { Word } from '@/types/supabase/words';
 
@@ -35,8 +37,11 @@ export function Flashcards({ words, action }: Props) {
   );
   const [errorMessage, setErrorMessage] = useState('');
   const cardRef = useRef<HTMLButtonElement>(null);
+  const { isSoundEnabled, firstSide } = useFlashcardSettings();
 
   const word = deck.at(index);
+  // isFlipped means the card has been turned over from the side shown first
+  const isBackShown = isFlipped !== (firstSide === 'back');
 
   // The index equal to the deck length is the summary shown after the last card
   const move = useCallback(
@@ -92,6 +97,15 @@ export function Flashcards({ words, action }: Props) {
     cardRef.current?.focus({ preventScroll: true });
   }, [deck, index]);
 
+  // Read the visible side aloud whenever the card or its side changes
+  useEffect(() => {
+    if (!isSoundEnabled || !word) return;
+
+    speak(isBackShown ? word.back : word.front);
+
+    return stopSpeaking;
+  }, [isSoundEnabled, word, isBackShown, deck]);
+
   const stillLearningWords = words.filter(({ id }) => !memorized[id]);
   const memorizedCount = deck.filter(({ id }) => memorized[id]).length;
 
@@ -134,7 +148,7 @@ export function Flashcards({ words, action }: Props) {
 
       {word ? (
         <>
-          {/* Remounted per word, so that the next meaning is not revealed while flipping back */}
+          {/* Remounted per word, so that the next back side is not revealed while flipping back */}
           <button
             key={word.id}
             ref={cardRef}
@@ -146,22 +160,22 @@ export function Flashcards({ words, action }: Props) {
             <span
               className={cn(
                 'relative block size-full transition-transform duration-500 transform-3d motion-reduce:transition-none',
-                isFlipped && 'rotate-y-180',
+                isBackShown && 'rotate-y-180',
               )}
             >
-              <CardFace label="Word" isHidden={isFlipped} isMemorized={memorized[word.id]}>
+              <CardFace label="Front" isHidden={isBackShown} isMemorized={memorized[word.id]}>
                 <span className="m-auto text-center text-3xl font-semibold wrap-anywhere">
-                  {word.word}
+                  {word.front}
                 </span>
               </CardFace>
               <CardFace
-                label="Meaning"
-                isHidden={!isFlipped}
+                label="Back"
+                isHidden={!isBackShown}
                 isMemorized={memorized[word.id]}
                 className="rotate-y-180"
               >
                 <span className="m-auto grid gap-4 text-center">
-                  <span className="text-xl wrap-anywhere whitespace-pre-line">{word.meaning}</span>
+                  <span className="text-xl wrap-anywhere whitespace-pre-line">{word.back}</span>
                   {word.memo && (
                     <span className="text-sm text-muted-foreground wrap-anywhere whitespace-pre-line">
                       {word.memo}

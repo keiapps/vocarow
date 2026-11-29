@@ -20,7 +20,7 @@ export function EditWord({ word, action }: Props) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button type="button" variant="ghost" size="icon-sm" aria-label={`Edit ${word.word}`}>
+        <Button type="button" variant="ghost" size="icon-sm" aria-label={`Edit ${word.front}`}>
           <Pencil />
         </Button>
       </DialogTrigger>
@@ -28,10 +28,10 @@ export function EditWord({ word, action }: Props) {
       {isOpen && (
         <WordFormDialogContent
           heading="Edit Word"
-          description="Change the word, its meaning, and the memo."
+          description="Change the front, back, and memo of this word."
           submitLabel="Save"
           pendingLabel="Saving..."
-          defaultValues={{ word: word.word, meaning: word.meaning, memo: word.memo }}
+          defaultValues={{ front: word.front, back: word.back, memo: word.memo }}
           action={action}
           onClose={() => setIsOpen(false)}
         />

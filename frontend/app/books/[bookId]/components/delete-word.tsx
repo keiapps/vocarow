@@ -19,7 +19,7 @@ export function DeleteWord({ word, action }: Props) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button type="button" variant="ghost" size="icon-sm" aria-label={`Delete ${word.word}`}>
+        <Button type="button" variant="ghost" size="icon-sm" aria-label={`Delete ${word.front}`}>
           <Trash2 />
         </Button>
       </DialogTrigger>
@@ -27,7 +27,7 @@ export function DeleteWord({ word, action }: Props) {
       {isOpen && (
         <DeleteDialogContent
           heading="Delete Word"
-          description={`"${word.word}" will be permanently deleted.`}
+          description={`"${word.front}" will be permanently deleted.`}
           action={action}
           onClose={() => setIsOpen(false)}
         />

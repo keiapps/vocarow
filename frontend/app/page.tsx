@@ -17,7 +17,7 @@ const STEPS = [
   },
   {
     title: 'Add your words',
-    description: 'Save each word with its meaning, plus a memo for examples or hints.',
+    description: 'Save each word with a front and a back, plus a memo for examples or hints.',
   },
   {
     title: 'Study with flashcards',

@@ -43,37 +43,37 @@ export type Database = {
       }
       words: {
         Row: {
+          back: string
           book_id: string
           created_at: string
+          front: string
           id: string
           is_memorized: boolean
-          meaning: string
           memo: string | null
           memorized_at: string | null
           updated_at: string
-          word: string
         }
         Insert: {
+          back: string
           book_id: string
           created_at?: string
+          front: string
           id?: string
           is_memorized?: boolean
-          meaning: string
           memo?: string | null
           memorized_at?: string | null
           updated_at?: string
-          word: string
         }
         Update: {
+          back?: string
           book_id?: string
           created_at?: string
+          front?: string
           id?: string
           is_memorized?: boolean
-          meaning?: string
           memo?: string | null
           memorized_at?: string | null
           updated_at?: string
-          word?: string
         }
         Relationships: [
           {

@@ -12,6 +12,7 @@ import { WordFormState } from '../type';
 import { CreateWord } from './create-word';
 import { DeleteBook } from './delete-book';
 import { EditBook } from './edit-book';
+import { FlashcardSettings } from './flashcard-settings';
 import { WordCard } from './word-card';
 import { WordFormAction } from './word-form-dialog';
 
@@ -61,12 +62,15 @@ export function BookDetail({
           <EditBook book={book} action={updateBookAction} />
           <DeleteBook book={book} wordCount={wordCount} action={deleteBookAction} />
           {wordCount > 0 && (
-            <Button asChild variant="outline">
-              <Link href={`/books/${book.id}/flashcards`}>
-                <GalleryVertical />
-                Flashcards
-              </Link>
-            </Button>
+            <div className="flex gap-2">
+              <Button asChild variant="outline">
+                <Link href={`/books/${book.id}/flashcards`}>
+                  <GalleryVertical />
+                  Flashcards
+                </Link>
+              </Button>
+              <FlashcardSettings />
+            </div>
           )}
           <CreateWord action={createWordAction} />
         </div>

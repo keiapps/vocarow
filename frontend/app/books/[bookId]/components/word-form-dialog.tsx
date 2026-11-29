@@ -69,24 +69,24 @@ export function WordFormDialogContent({
       </DialogHeader>
       <Form action={formAction} className="flex flex-col gap-6">
         <div className="grid gap-1">
-          <Label htmlFor={WORD_FIELD.word}>Word</Label>
+          <Label htmlFor={WORD_FIELD.front}>Front</Label>
           <Input
-            id={WORD_FIELD.word}
-            name={WORD_FIELD.word}
-            defaultValue={formState.field.word}
-            aria-invalid={Boolean(formState.fieldErrors?.word?.length)}
+            id={WORD_FIELD.front}
+            name={WORD_FIELD.front}
+            defaultValue={formState.field.front}
+            aria-invalid={Boolean(formState.fieldErrors?.front?.length)}
           />
-          <ErrorMessage message={formState.fieldErrors?.word} />
+          <ErrorMessage message={formState.fieldErrors?.front} />
         </div>
         <div className="grid gap-1">
-          <Label htmlFor={WORD_FIELD.meaning}>Meaning</Label>
+          <Label htmlFor={WORD_FIELD.back}>Back</Label>
           <Textarea
-            id={WORD_FIELD.meaning}
-            name={WORD_FIELD.meaning}
-            defaultValue={formState.field.meaning}
-            aria-invalid={Boolean(formState.fieldErrors?.meaning?.length)}
+            id={WORD_FIELD.back}
+            name={WORD_FIELD.back}
+            defaultValue={formState.field.back}
+            aria-invalid={Boolean(formState.fieldErrors?.back?.length)}
           />
-          <ErrorMessage message={formState.fieldErrors?.meaning} />
+          <ErrorMessage message={formState.fieldErrors?.back} />
         </div>
         <div className="grid gap-1">
           <Label htmlFor={WORD_FIELD.memo}>Memo (optional)</Label>

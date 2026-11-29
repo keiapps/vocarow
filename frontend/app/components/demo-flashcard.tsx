@@ -9,18 +9,18 @@ import { cn } from '@/lib/utils';
 
 const DEMO_WORDS = [
   {
-    word: 'serendipity',
-    meaning: 'Finding something good without looking for it',
+    front: 'serendipity',
+    back: 'Finding something good without looking for it',
     memo: 'Meeting an old friend abroad was pure serendipity.',
   },
   {
-    word: 'resilient',
-    meaning: 'Able to recover quickly from difficulty',
+    front: 'resilient',
+    back: 'Able to recover quickly from difficulty',
     memo: 'Children are often surprisingly resilient.',
   },
   {
-    word: 'meticulous',
-    meaning: 'Showing great attention to detail',
+    front: 'meticulous',
+    back: 'Showing great attention to detail',
     memo: 'She keeps meticulous notes.',
   },
 ];
@@ -55,9 +55,9 @@ export function DemoFlashcard() {
 
       {word ? (
         <>
-          {/* Remounted per word, so that the next meaning is not revealed while flipping back */}
+          {/* Remounted per word, so that the next back side is not revealed while flipping back */}
           <button
-            key={word.word}
+            key={word.front}
             type="button"
             aria-live="polite"
             onClick={() => setIsFlipped((current) => !current)}
@@ -69,19 +69,19 @@ export function DemoFlashcard() {
                 isFlipped && 'rotate-y-180',
               )}
             >
-              <CardFace label="Word" isHidden={isFlipped} isMemorized={false}>
+              <CardFace label="Front" isHidden={isFlipped} isMemorized={false}>
                 <span className="m-auto text-center text-3xl font-semibold wrap-anywhere">
-                  {word.word}
+                  {word.front}
                 </span>
               </CardFace>
               <CardFace
-                label="Meaning"
+                label="Back"
                 isHidden={!isFlipped}
                 isMemorized={false}
                 className="rotate-y-180"
               >
                 <span className="m-auto grid gap-4 text-center">
-                  <span className="text-xl wrap-anywhere">{word.meaning}</span>
+                  <span className="text-xl wrap-anywhere">{word.back}</span>
                   <span className="text-sm text-muted-foreground wrap-anywhere">{word.memo}</span>
                 </span>
               </CardFace>

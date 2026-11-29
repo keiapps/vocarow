@@ -19,11 +19,11 @@ export function WordCard({ word, updateAction, deleteAction }: Props) {
       <CardContent className="flex items-start gap-2">
         <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-[1fr_2fr] sm:gap-6">
           <div className="grid justify-items-start gap-1">
-            <p className="font-semibold wrap-anywhere">{word.word}</p>
+            <p className="font-semibold wrap-anywhere">{word.front}</p>
             {word.isMemorized && <MemorizedBadge />}
           </div>
           <div className="grid gap-2">
-            <p className="wrap-anywhere whitespace-pre-line">{word.meaning}</p>
+            <p className="wrap-anywhere whitespace-pre-line">{word.back}</p>
             {word.memo && (
               <p className="text-sm text-muted-foreground wrap-anywhere whitespace-pre-line">
                 {word.memo}

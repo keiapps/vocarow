@@ -27,7 +27,7 @@ export function CreateWord({ action }: Props) {
       {isOpen && (
         <WordFormDialogContent
           heading="Add Word"
-          description="Add a word and its meaning to this book."
+          description="Add a word to this book with its front, back, and an optional memo."
           submitLabel="Add"
           pendingLabel="Adding..."
           action={action}

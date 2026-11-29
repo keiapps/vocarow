@@ -1,12 +1,12 @@
 import z from 'zod';
 
 export const wordSchema = z.object({
-  word: z
+  front: z
     .string()
     .trim()
-    .min(1, 'Word is required')
-    .max(100, 'Word must be 100 characters or less'),
-  meaning: z.string().trim().min(1, 'Meaning is required'),
+    .min(1, 'Front is required')
+    .max(100, 'Front must be 100 characters or less'),
+  back: z.string().trim().min(1, 'Back is required'),
   memo: z.string().trim().max(1000, 'Memo must be 1000 characters or less').nullable().optional(),
 });
 
