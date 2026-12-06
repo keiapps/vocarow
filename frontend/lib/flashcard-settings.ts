@@ -1,8 +1,8 @@
 'use client';
 
-import { useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useSyncExternalStore } from 'react';
 
-import { isSpeechSupported } from '@/lib/speech';
+import { isSpeechSupported, prepareSpeech } from '@/lib/speech';
 
 export type CardSide = 'front' | 'back';
 
@@ -72,6 +72,11 @@ export const useFlashcardSettings = () => {
     getIsSpeechSupported,
     getServerIsSpeechSupported,
   );
+
+  // Start listening for the first tap early, so the flashcards can read aloud on iOS
+  useEffect(() => {
+    if (settings.isSoundEnabled) prepareSpeech();
+  }, [settings.isSoundEnabled]);
 
   const updateSettings = useCallback((patch: Partial<FlashcardSettings>) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...getSnapshot(), ...patch }));
