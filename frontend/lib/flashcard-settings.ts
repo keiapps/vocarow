@@ -7,14 +7,22 @@ import { isSpeechSupported, prepareSpeech } from '@/lib/speech';
 export type CardSide = 'front' | 'back';
 
 export type FlashcardSettings = {
-  isSoundEnabled: boolean;
+  isFrontSoundEnabled: boolean;
+  isBackSoundEnabled: boolean;
   firstSide: CardSide;
 };
 
 const STORAGE_KEY = 'vocarow:flashcard-settings';
 const CHANGE_EVENT = 'vocarow:flashcard-settings-change';
 
-const DEFAULT_SETTINGS: FlashcardSettings = { isSoundEnabled: true, firstSide: 'front' };
+const DEFAULT_SETTINGS: FlashcardSettings = {
+  isFrontSoundEnabled: true,
+  isBackSoundEnabled: true,
+  firstSide: 'front',
+};
+
+const readBoolean = (value: unknown, fallback: boolean) =>
+  typeof value === 'boolean' ? value : fallback;
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener('storage', onChange);
@@ -30,11 +38,12 @@ const parse = (raw: string | null): FlashcardSettings => {
   try {
     const value = raw ? JSON.parse(raw) : {};
 
+    // Settings saved before sound was split by side had one switch for both sides
+    const legacySound = readBoolean(value.isSoundEnabled, true);
+
     return {
-      isSoundEnabled:
-        typeof value.isSoundEnabled === 'boolean'
-          ? value.isSoundEnabled
-          : DEFAULT_SETTINGS.isSoundEnabled,
+      isFrontSoundEnabled: readBoolean(value.isFrontSoundEnabled, legacySound),
+      isBackSoundEnabled: readBoolean(value.isBackSoundEnabled, legacySound),
       firstSide: value.firstSide === 'back' ? 'back' : 'front',
     };
   } catch {
@@ -73,10 +82,12 @@ export const useFlashcardSettings = () => {
     getServerIsSpeechSupported,
   );
 
+  const isAnySoundEnabled = settings.isFrontSoundEnabled || settings.isBackSoundEnabled;
+
   // Start listening for the first tap early, so the flashcards can read aloud on iOS
   useEffect(() => {
-    if (settings.isSoundEnabled) prepareSpeech();
-  }, [settings.isSoundEnabled]);
+    if (isAnySoundEnabled) prepareSpeech();
+  }, [isAnySoundEnabled]);
 
   const updateSettings = useCallback((patch: Partial<FlashcardSettings>) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...getSnapshot(), ...patch }));
@@ -86,7 +97,8 @@ export const useFlashcardSettings = () => {
   return {
     ...settings,
     // Sound cannot play where the browser has no speech synthesis
-    isSoundEnabled: settings.isSoundEnabled && isSpeechSupported,
+    isFrontSoundEnabled: settings.isFrontSoundEnabled && isSpeechSupported,
+    isBackSoundEnabled: settings.isBackSoundEnabled && isSpeechSupported,
     isSpeechSupported,
     updateSettings,
   };

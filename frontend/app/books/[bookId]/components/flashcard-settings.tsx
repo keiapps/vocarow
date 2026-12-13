@@ -21,8 +21,17 @@ const SIDE_OPTIONS: { value: CardSide; label: string; description: string }[] = 
   { value: 'back', label: 'Back', description: 'Show the back, then flip to the front' },
 ];
 
+type SoundKey = 'isFrontSoundEnabled' | 'isBackSoundEnabled';
+
+const SOUND_OPTIONS: { key: SoundKey; label: string }[] = [
+  { key: 'isFrontSoundEnabled', label: 'Front' },
+  { key: 'isBackSoundEnabled', label: 'Back' },
+];
+
 export function FlashcardSettings() {
-  const { isSoundEnabled, isSpeechSupported, firstSide, updateSettings } = useFlashcardSettings();
+  const { isFrontSoundEnabled, isBackSoundEnabled, isSpeechSupported, firstSide, updateSettings } =
+    useFlashcardSettings();
+  const soundSettings: Record<SoundKey, boolean> = { isFrontSoundEnabled, isBackSoundEnabled };
 
   return (
     <Dialog>
@@ -37,29 +46,34 @@ export function FlashcardSettings() {
           <DialogDescription>Changes are saved on this device right away.</DialogDescription>
         </DialogHeader>
 
-        <label
-          className={cn(
-            'flex cursor-pointer items-center justify-between gap-4 rounded-md border p-3',
-            !isSpeechSupported && 'cursor-not-allowed opacity-50',
-          )}
-        >
-          <span className="grid gap-1">
+        <fieldset className="grid gap-2" disabled={!isSpeechSupported}>
+          <legend className="mb-2 grid gap-1">
             <span className="text-sm font-medium">Sound</span>
             <span className="text-sm text-muted-foreground">
               {isSpeechSupported
-                ? 'Read each side aloud when it is shown'
+                ? 'Choose which sides are read aloud when shown'
                 : 'This browser cannot read text aloud'}
             </span>
-          </span>
-          <input
-            type="checkbox"
-            role="switch"
-            checked={isSoundEnabled}
-            disabled={!isSpeechSupported}
-            onChange={(event) => updateSettings({ isSoundEnabled: event.target.checked })}
-            className="size-5 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed"
-          />
-        </label>
+          </legend>
+          {SOUND_OPTIONS.map((option) => (
+            <label
+              key={option.key}
+              className={cn(
+                'flex cursor-pointer items-center justify-between gap-4 rounded-md border p-3',
+                !isSpeechSupported && 'cursor-not-allowed opacity-50',
+              )}
+            >
+              <span className="text-sm font-medium">{option.label}</span>
+              <input
+                type="checkbox"
+                role="switch"
+                checked={soundSettings[option.key]}
+                onChange={(event) => updateSettings({ [option.key]: event.target.checked })}
+                className="size-5 shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed"
+              />
+            </label>
+          ))}
+        </fieldset>
 
         <fieldset className="grid gap-2">
           <legend className="mb-2 text-sm font-medium">Show first</legend>

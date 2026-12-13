@@ -37,7 +37,7 @@ export function Flashcards({ words, action }: Props) {
   );
   const [errorMessage, setErrorMessage] = useState('');
   const cardRef = useRef<HTMLButtonElement>(null);
-  const { isSoundEnabled, firstSide } = useFlashcardSettings();
+  const { isFrontSoundEnabled, isBackSoundEnabled, firstSide } = useFlashcardSettings();
 
   const word = deck.at(index);
   // isFlipped means the card has been turned over from the side shown first
@@ -97,7 +97,9 @@ export function Flashcards({ words, action }: Props) {
     cardRef.current?.focus({ preventScroll: true });
   }, [deck, index]);
 
-  // Read the visible side aloud whenever the card or its side changes
+  // Read the visible side aloud whenever the card or its side changes, if sound is on for that side
+  const isSoundEnabled = isBackShown ? isBackSoundEnabled : isFrontSoundEnabled;
+
   useEffect(() => {
     if (!isSoundEnabled || !word) return;
 
