@@ -1,7 +1,10 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  experimental: {
+    // Tells coding agents about security upgrades only
+    agentUpgrade: 'security',
+  },
 };
 
 export default nextConfig;
