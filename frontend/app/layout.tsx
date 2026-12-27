@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono } from 'next/font/google';
 
+import { THEME_SCRIPT } from '@/lib/theme';
+
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
@@ -33,9 +35,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // The script adds the theme class before hydration, so the class differs from the server
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       {/* TODO: consider bg color */}
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-400`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-400 dark:bg-background`}
+      >
         {children}
       </body>
     </html>

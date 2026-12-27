@@ -134,7 +134,7 @@ export function Flashcards({ words, action }: Props) {
         aria-valuemin={0}
         aria-valuemax={deck.length}
         aria-valuenow={index}
-        className="h-1.5 overflow-hidden rounded-full bg-white/50"
+        className="h-1.5 overflow-hidden rounded-full bg-white/50 dark:bg-white/15"
       >
         <div
           className="h-full bg-primary transition-[width]"

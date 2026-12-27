@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getBookWithWords, updateWordMemorized } from '@/app/books/[bookId]/action';
 import { AppLink } from '@/components/app-link';
 import { Main } from '@/components/main';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { Flashcards } from './components/flashcards';
@@ -27,13 +28,16 @@ export default async function FlashcardsPage({ params }: Props) {
   return (
     <Main>
       <div className="mx-auto w-full max-w-2xl">
-        <AppLink
-          href={`/books/${book.id}`}
-          className="mb-4 inline-flex items-center gap-1 text-sm text-foreground"
-        >
-          <ArrowLeft className="size-4" />
-          Back to book
-        </AppLink>
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <AppLink
+            href={`/books/${book.id}`}
+            className="inline-flex items-center gap-1 text-sm text-foreground"
+          >
+            <ArrowLeft className="size-4" />
+            Back to book
+          </AppLink>
+          <ThemeToggle />
+        </div>
         <h1 className="mb-6 text-2xl font-bold wrap-anywhere">{book.title}</h1>
         {words.length === 0 ? (
           <Card>

@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, Keyboard, Lock, Repeat, Shuffle } from 'lucide-re
 import Link from 'next/link';
 
 import { IS_SIGN_UP_ENABLED } from '@/app/auth/const';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 
 import { DemoFlashcard } from './components/demo-flashcard';
@@ -59,9 +60,12 @@ export default function HomePage() {
           <BookOpen className="size-5" aria-hidden />
           Vocarow
         </Link>
-        <Button asChild variant="ghost" size="sm">
-          <Link href={APP_PATH}>Sign in</Link>
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button asChild variant="ghost" size="sm">
+            <Link href={APP_PATH}>Sign in</Link>
+          </Button>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main>

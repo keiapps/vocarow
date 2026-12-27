@@ -8,7 +8,10 @@ export default function BookLoading() {
   return (
     <Main>
       <div role="status" aria-label="Loading" className="mx-auto w-full max-w-5xl">
-        <Skeleton className="mb-4 h-5 w-24" />
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <Skeleton className="h-5 w-24" />
+          <Skeleton className="size-9" />
+        </div>
         <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
           <div className="grid gap-2">
             <Skeleton className="h-8 w-56" />

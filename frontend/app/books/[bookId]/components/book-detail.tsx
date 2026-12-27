@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { BookFormAction } from '@/app/books/components/book-form-dialog';
 import { AppLink } from '@/components/app-link';
 import { DeleteAction } from '@/components/delete-dialog-content';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { BookWithWords } from '@/types/supabase/books';
 
@@ -42,13 +43,13 @@ export function BookDetail({
 
   return (
     <div className="mx-auto w-full max-w-5xl">
-      <AppLink
-        href="/books"
-        className="mb-4 inline-flex items-center gap-1 text-sm text-foreground"
-      >
-        <ArrowLeft className="size-4" />
-        Your Books
-      </AppLink>
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <AppLink href="/books" className="inline-flex items-center gap-1 text-sm text-foreground">
+          <ArrowLeft className="size-4" />
+          Your Books
+        </AppLink>
+        <ThemeToggle />
+      </div>
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="grid min-w-0 gap-1">
           <h1 className="text-2xl font-bold wrap-anywhere">{book.title}</h1>

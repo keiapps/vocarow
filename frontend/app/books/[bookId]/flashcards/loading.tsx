@@ -5,7 +5,10 @@ export default function FlashcardsLoading() {
   return (
     <Main>
       <div role="status" aria-label="Loading" className="mx-auto w-full max-w-2xl">
-        <Skeleton className="mb-4 h-5 w-24" />
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <Skeleton className="h-5 w-24" />
+          <Skeleton className="size-9" />
+        </div>
         <Skeleton className="mb-6 h-8 w-56" />
         <div className="grid gap-4">
           <div className="flex items-center justify-between gap-4">

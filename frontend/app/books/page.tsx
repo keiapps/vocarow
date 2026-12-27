@@ -1,5 +1,6 @@
 import { createBook, getBooks } from '@/app/books/action';
 import { Main } from '@/components/main';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { BookCard } from './components/book-card';
@@ -18,6 +19,7 @@ export default async function BooksPage() {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-2xl font-bold">Your Books</h1>
           <div className="flex flex-wrap items-center gap-2">
+            <ThemeToggle />
             <InstallApp />
             <CreateBook action={createBook} />
           </div>
