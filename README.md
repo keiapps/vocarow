@@ -1,8 +1,12 @@
 # Vocarow
 
-A vocabulary app for building your own word books and studying them with flashcards, on desktop and mobile.
+A simple flashcard app for languages, interview prep, exams, or anything else you want to remember, on desktop and mobile.
 
 ![Vocarow home page with an interactive demo flashcard](docs/images/home.png)
+
+## Why I built it
+
+I wanted a simple flashcard app for language learning and other study, so I built one.
 
 ## Features
 
@@ -50,11 +54,11 @@ Fill in `.env.local` with the values from your Supabase project:
 | `NEXT_PUBLIC_SUPABASE_URL`             | Project URL              |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable (public) key |
 
-### 3. Create a user
+### 3. Set up sign-up
 
-Sign-up is turned off in the app by default. Either add a user in the Supabase dashboard under Authentication, or set `IS_SIGN_UP_ENABLED` to `true` in [frontend/app/auth/const.ts](frontend/app/auth/const.ts).
+In the Supabase Authentication settings, allow new users to sign up and turn off **Confirm email**. The app signs new users in right away and has no email confirmation step.
 
-This flag only affects the app. To block sign-ups completely, also turn them off in the Supabase Authentication settings.
+To turn sign-up off, disable it in the Supabase Authentication settings and set `IS_SIGN_UP_ENABLED` to `false` in [frontend/app/auth/const.ts](frontend/app/auth/const.ts).
 
 ### 4. Start the app
 
@@ -95,3 +99,8 @@ frontend/
   lib/         Supabase clients, validation schemas, and helpers
   types/       Shared types
 ```
+
+## Future work
+
+- Email confirmation on sign-up
+- Password reset by email
