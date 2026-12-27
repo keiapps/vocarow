@@ -21,6 +21,9 @@ export default async function FlashcardsPage({ params }: Props) {
 
   if (!book) notFound();
 
+  // Archived words are not studied
+  const words = book.words.filter(({ isArchived }) => !isArchived);
+
   return (
     <Main>
       <div className="mx-auto w-full max-w-2xl">
@@ -32,7 +35,7 @@ export default async function FlashcardsPage({ params }: Props) {
           Back to book
         </AppLink>
         <h1 className="mb-6 text-2xl font-bold wrap-anywhere">{book.title}</h1>
-        {book.words.length === 0 ? (
+        {words.length === 0 ? (
           <Card>
             <CardHeader className="text-center">
               <CardTitle>No words yet</CardTitle>
@@ -40,7 +43,7 @@ export default async function FlashcardsPage({ params }: Props) {
             </CardHeader>
           </Card>
         ) : (
-          <Flashcards words={book.words} action={updateWordMemorized} />
+          <Flashcards words={words} action={updateWordMemorized} />
         )}
       </div>
     </Main>

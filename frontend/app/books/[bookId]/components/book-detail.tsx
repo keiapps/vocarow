@@ -5,7 +5,6 @@ import { BookFormAction } from '@/app/books/components/book-form-dialog';
 import { AppLink } from '@/components/app-link';
 import { DeleteAction } from '@/components/delete-dialog-content';
 import { Button } from '@/components/ui/button';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BookWithWords } from '@/types/supabase/books';
 
 import { WordFormState } from '../type';
@@ -13,8 +12,8 @@ import { CreateWord } from './create-word';
 import { DeleteBook } from './delete-book';
 import { EditBook } from './edit-book';
 import { FlashcardSettings } from './flashcard-settings';
-import { WordCard } from './word-card';
 import { WordFormAction } from './word-form-dialog';
+import { WordList } from './word-list';
 
 type Props = {
   book: BookWithWords;
@@ -25,6 +24,7 @@ type Props = {
     prevState: WordFormState,
     formData: FormData,
   ) => Promise<WordFormState>;
+  archiveWordAction: (id: string, isArchived: boolean) => Promise<{ errorMessage?: string }>;
   deleteBookAction: DeleteAction;
   deleteWordAction: (id: string) => ReturnType<DeleteAction>;
 };
@@ -34,10 +34,11 @@ export function BookDetail({
   createWordAction,
   updateBookAction,
   updateWordAction,
+  archiveWordAction,
   deleteBookAction,
   deleteWordAction,
 }: Props) {
-  const wordCount = book.words.length;
+  const wordCount = book.words.filter(({ isArchived }) => !isArchived).length;
 
   return (
     <div className="mx-auto w-full max-w-5xl">
@@ -60,7 +61,8 @@ export function BookDetail({
         </div>
         <div className="flex flex-wrap gap-2">
           <EditBook book={book} action={updateBookAction} />
-          <DeleteBook book={book} wordCount={wordCount} action={deleteBookAction} />
+          {/* Archived words are deleted with the book too */}
+          <DeleteBook book={book} wordCount={book.words.length} action={deleteBookAction} />
           {wordCount > 0 && (
             <div className="flex gap-2">
               <Button asChild variant="outline">
@@ -75,26 +77,12 @@ export function BookDetail({
           <CreateWord action={createWordAction} />
         </div>
       </div>
-      {wordCount === 0 ? (
-        <Card>
-          <CardHeader className="text-center">
-            <CardTitle>No words yet</CardTitle>
-            <CardDescription>Add your first word to get started.</CardDescription>
-          </CardHeader>
-        </Card>
-      ) : (
-        <ul className="grid gap-2">
-          {book.words.map((word) => (
-            <li key={word.id}>
-              <WordCard
-                word={word}
-                updateAction={updateWordAction.bind(null, word.id)}
-                deleteAction={deleteWordAction.bind(null, word.id)}
-              />
-            </li>
-          ))}
-        </ul>
-      )}
+      <WordList
+        words={book.words}
+        updateAction={updateWordAction}
+        archiveAction={archiveWordAction}
+        deleteAction={deleteWordAction}
+      />
     </div>
   );
 }

@@ -32,6 +32,8 @@ export const getBooks = async (): Promise<BookWithWordCount[]> => {
     .from(TABLE_NAME)
     .select('*, words(count)')
     .eq('user_id', user.id)
+    // Leaves archived words out of the count, but keeps books without other words
+    .eq('words.is_archived', false)
     .order('created_at', { ascending: false });
 
   if (error) throw new Error(error.message);

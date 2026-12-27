@@ -48,6 +48,7 @@ export type Database = {
           created_at: string
           front: string
           id: string
+          is_archived: boolean
           is_memorized: boolean
           memo: string | null
           memorized_at: string | null
@@ -59,6 +60,7 @@ export type Database = {
           created_at?: string
           front: string
           id?: string
+          is_archived?: boolean
           is_memorized?: boolean
           memo?: string | null
           memorized_at?: string | null
@@ -70,6 +72,7 @@ export type Database = {
           created_at?: string
           front?: string
           id?: string
+          is_archived?: boolean
           is_memorized?: boolean
           memo?: string | null
           memorized_at?: string | null
